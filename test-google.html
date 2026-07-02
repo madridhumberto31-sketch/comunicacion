@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Google Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 50px;
+            background: #f0f0f0;
+        }
+        .test-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .btn-test {
+            background: #4285f4;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin: 10px 0;
+        }
+        .btn-test:hover {
+            background: #3367d6;
+        }
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .info { background: #cce7ff; color: #004085; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h2>🧪 Test Google Login</h2>
+        <p>Prueba básica del botón de Google</p>
+        
+        <button id="test-google-btn" class="btn-test">
+            🔑 Probar Google Login
+        </button>
+        
+        <div id="status" class="status info" style="display: none;">
+            Inicializando...
+        </div>
+        
+        <div id="result"></div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { 
+            getAuth, 
+            GoogleAuthProvider,
+            signInWithPopup
+        } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+
+        // Configuración de Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyAcRQSGlBBsBucSIgGQbAi9oRiwSI60pC4",
+            authDomain: "aplicacion-web-1c1d9.firebaseapp.com",
+            projectId: "aplicacion-web-1c1d9",
+            storageBucket: "aplicacion-web-1c1d9.firebasestorage.app",
+            messagingSenderId: "76883148031",
+            appId: "1:76883148031:web:433d45ad43e2f8d412a0ca"
+        };
+
+        // Inicializar Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const googleProvider = new GoogleAuthProvider();
+
+        const statusDiv = document.getElementById('status');
+        const resultDiv = document.getElementById('result');
+        const testBtn = document.getElementById('test-google-btn');
+
+        function showStatus(message, type = 'info') {
+            statusDiv.style.display = 'block';
+            statusDiv.className = `status ${type}`;
+            statusDiv.textContent = message;
+            console.log(message);
+        }
+
+        testBtn.addEventListener('click', async () => {
+            showStatus('🚀 Iniciando prueba de Google Login...', 'info');
+            
+            try {
+                testBtn.disabled = true;
+                testBtn.textContent = '⏳ Probando...';
+                
+                showStatus('🔑 Abriendo popup de Google...', 'info');
+                const result = await signInWithPopup(auth, googleProvider);
+                
+                showStatus('✅ ¡Login exitoso!', 'success');
+                
+                resultDiv.innerHTML = `
+                    <h3>✅ Resultado del Test:</h3>
+                    <p><strong>Nombre:</strong> ${result.user.displayName}</p>
+                    <p><strong>Email:</strong> ${result.user.email}</p>
+                    <p><strong>UID:</strong> ${result.user.uid}</p>
+                    <button onclick="location.reload()" class="btn-test" style="background: green;">
+                        🔄 Probar de nuevo
+                    </button>
+                `;
+                
+            } catch (error) {
+                console.error('Error:', error);
+                showStatus(`❌ Error: ${error.message}`, 'error');
+                
+                resultDiv.innerHTML = `
+                    <h3>❌ Error en el Test:</h3>
+                    <p><strong>Código:</strong> ${error.code}</p>
+                    <p><strong>Mensaje:</strong> ${error.message}</p>
+                    <button onclick="location.reload()" class="btn-test" style="background: #dc3545;">
+                        🔄 Intentar de nuevo
+                    </button>
+                `;
+                
+            } finally {
+                testBtn.disabled = false;
+                testBtn.textContent = '🔑 Probar Google Login';
+            }
+        });
+
+        // Verificar estado inicial
+        showStatus('✅ Firebase inicializado correctamente', 'success');
+    </script>
+</body>
+</html>

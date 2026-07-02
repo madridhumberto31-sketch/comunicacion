@@ -1,0 +1,38 @@
+INSTRUCCIONES PARA DEBUG - PROBLEMA CON BOTÓN CONTINUAR
+
+1. ABRIR CONSOLA DEL NAVEGADOR:
+   - Presiona F12 o Ctrl+Shift+I
+   - Ve a la pestaña "Console"
+   - Recarga la página (F5)
+
+2. INICIAR SESIÓN:
+   - Haz clic en "Continuar con Google"
+   - Inicia sesión
+   - Se abrirá el modal de username
+
+3. LLENAR DATOS:
+   - Escribe tu username (mínimo 3 caracteres)
+   - Elige país y número (opcional)
+   - En la consola verás: "Username válido, botón habilitado"
+
+4. HACER CLIC EN CONTINUAR:
+   - Haz clic en el botón "Continuar"
+   - En la consola verás: "Botón Continuar presionado"
+   - Verás el progreso del guardado
+
+5. POSIBLES PROBLEMAS:
+   - Si no ves "Username válido, botón habilitado" → El username no es válido
+   - Si no ves "Botón Continuar presionado" → Hay problema con el botón
+   - Si ves errores en rojo → Problema con Firebase
+
+6. SOLUCIONES:
+   - Username debe tener 3+ caracteres
+   - Solo letras minúsculas, números, puntos, guiones bajos
+   - Ejemplos válidos: "juan123", "maria.lopez", "test_user"
+
+7. SI NADA FUNCIONA:
+   - El código ahora tiene 3 niveles de fallback
+   - SIEMPRE debe dejarte pasar eventualmente
+   - Revisa la consola para ver qué error específico está ocurriendo
+
+Copia y pega cualquier error que veas en la consola.

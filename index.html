@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialChat - Tu Red Social de Mensajería</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Pantalla de Login Simple -->
+    <div id="auth-screen" class="screen active">
+        <div class="auth-container-simple">
+            <div class="auth-logo">
+                <div class="logo-image">
+                    <img src="Captura de pantalla 2026-07-02 144440.png" alt="Logo" id="app-logo">
+                </div>
+                <h1>SocialChat</h1>
+                <p>Conecta con el mundo</p>
+            </div>
+            
+            <div class="auth-content">
+                <button id="google-login-btn" class="btn-google-simple" type="button">
+                    <svg width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+                        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                        <path fill="none" d="M0 0h48v48H0z"/>
+                    </svg>
+                    <span>Continuar con Google</span>
+                </button>
+                
+                <div class="auth-info">
+                    <p>Al continuar, aceptas nuestros términos de servicio y política de privacidad</p>
+                </div>
+                
+                <!-- Debug info -->
+                <div id="debug-info" style="margin-top: 20px; font-size: 12px; color: #666; display: none;">
+                    <p>Estado: <span id="debug-status">Inicializando...</span></p>
+                </div>
+                
+                <!-- Botón de test -->
+                <button id="test-btn" type="button" style="margin-top: 10px; background: #666; color: white; border: none; padding: 10px; border-radius: 5px; font-size: 12px; display: none;">
+                    🧪 Mostrar Debug
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Setup de Username (Primera vez) -->
+    <div id="username-setup-modal" class="modal">
+        <div class="modal-content setup-modal">
+            <div class="setup-header">
+                <h2>¡Bienvenido! 👋</h2>
+                <p>Elige tu nombre de usuario</p>
+            </div>
+            <div class="modal-body">
+                <div class="setup-profile">
+                    <div class="setup-avatar" id="setup-avatar">👤</div>
+                    <div class="setup-name" id="setup-display-name">Usuario</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Nombre de usuario</label>
+                    <div class="username-input-wrapper">
+                        <span class="username-prefix">@</span>
+                        <input 
+                            type="text" 
+                            id="username-input" 
+                            placeholder="tunombre" 
+                            maxlength="30"
+                            pattern="[a-zA-Z0-9._]+"
+                        >
+                    </div>
+                    <small>Solo letras, números, puntos y guiones bajos</small>
+                    <div id="username-feedback" class="username-feedback"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Número de teléfono (opcional)</label>
+                    <div class="phone-group">
+                        <select id="setup-country" class="country-select">
+                            <option value="+93">🇦🇫 +93 Afganistán</option>
+                            <option value="+355">🇦🇱 +355 Albania</option>
+                            <option value="+213">🇩🇿 +213 Argelia</option>
+                            <option value="+376">🇦🇩 +376 Andorra</option>
+                            <option value="+244">🇦🇴 +244 Angola</option>
+                            <option value="+1">🇺🇸 +1 Estados Unidos</option>
+                            <option value="+54">🇦🇷 +54 Argentina</option>
+                            <option value="+374">🇦🇲 +374 Armenia</option>
+                            <option value="+61">🇦🇺 +61 Australia</option>
+                            <option value="+43">🇦🇹 +43 Austria</option>
+                            <option value="+994">🇦🇿 +994 Azerbaiyán</option>
+                            <option value="+973">🇧🇭 +973 Baréin</option>
+                            <option value="+880">🇧🇩 +880 Bangladés</option>
+                            <option value="+375">🇧🇾 +375 Bielorrusia</option>
+                            <option value="+32">🇧🇪 +32 Bélgica</option>
+                            <option value="+501">🇧🇿 +501 Belice</option>
+                            <option value="+229">🇧🇯 +229 Benín</option>
+                            <option value="+975">🇧🇹 +975 Bután</option>
+                            <option value="+591">🇧🇴 +591 Bolivia</option>
+                            <option value="+387">🇧🇦 +387 Bosnia y Herzegovina</option>
+                            <option value="+267">🇧🇼 +267 Botsuana</option>
+                            <option value="+55">🇧🇷 +55 Brasil</option>
+                            <option value="+673">🇧🇳 +673 Brunéi</option>
+                            <option value="+359">🇧🇬 +359 Bulgaria</option>
+                            <option value="+226">🇧🇫 +226 Burkina Faso</option>
+                            <option value="+257">🇧🇮 +257 Burundi</option>
+                            <option value="+855">🇰🇭 +855 Camboya</option>
+                            <option value="+237">🇨🇲 +237 Camerún</option>
+                            <option value="+1">🇨🇦 +1 Canadá</option>
+                            <option value="+238">🇨🇻 +238 Cabo Verde</option>
+                            <option value="+236">🇨🇫 +236 República Centroafricana</option>
+                            <option value="+235">🇹🇩 +235 Chad</option>
+                            <option value="+56">🇨🇱 +56 Chile</option>
+                            <option value="+86">🇨🇳 +86 China</option>
+                            <option value="+57">🇨🇴 +57 Colombia</option>
+                            <option value="+269">🇰🇲 +269 Comoras</option>
+                            <option value="+242">🇨🇬 +242 República del Congo</option>
+                            <option value="+243">🇨🇩 +243 República Democrática del Congo</option>
+                            <option value="+506">🇨🇷 +506 Costa Rica</option>
+                            <option value="+385">🇭🇷 +385 Croacia</option>
+                            <option value="+53">🇨🇺 +53 Cuba</option>
+                            <option value="+357">🇨🇾 +357 Chipre</option>
+                            <option value="+420">🇨🇿 +420 República Checa</option>
+                            <option value="+45">🇩🇰 +45 Dinamarca</option>
+                            <option value="+253">🇩🇯 +253 Yibuti</option>
+                            <option value="+593">🇪🇨 +593 Ecuador</option>
+                            <option value="+20">🇪🇬 +20 Egipto</option>
+                            <option value="+503">🇸🇻 +503 El Salvador</option>
+                            <option value="+240">🇬🇶 +240 Guinea Ecuatorial</option>
+                            <option value="+291">🇪🇷 +291 Eritrea</option>
+                            <option value="+372">🇪🇪 +372 Estonia</option>
+                            <option value="+251">🇪🇹 +251 Etiopía</option>
+                            <option value="+679">🇫🇯 +679 Fiyi</option>
+                            <option value="+358">🇫🇮 +358 Finlandia</option>
+                            <option value="+33">🇫🇷 +33 Francia</option>
+                            <option value="+241">🇬🇦 +241 Gabón</option>
+                            <option value="+220">🇬🇲 +220 Gambia</option>
+                            <option value="+995">🇬🇪 +995 Georgia</option>
+                            <option value="+49">🇩🇪 +49 Alemania</option>
+                            <option value="+233">🇬🇭 +233 Ghana</option>
+                            <option value="+30">🇬🇷 +30 Grecia</option>
+                            <option value="+502">🇬🇹 +502 Guatemala</option>
+                            <option value="+224">🇬🇳 +224 Guinea</option>
+                            <option value="+245">🇬🇼 +245 Guinea-Bisáu</option>
+                            <option value="+592">🇬🇾 +592 Guyana</option>
+                            <option value="+509">🇭🇹 +509 Haití</option>
+                            <option value="+504">🇭🇳 +504 Honduras</option>
+                            <option value="+36">🇭🇺 +36 Hungría</option>
+                            <option value="+354">🇮🇸 +354 Islandia</option>
+                            <option value="+91">🇮🇳 +91 India</option>
+                            <option value="+62">🇮🇩 +62 Indonesia</option>
+                            <option value="+98">🇮🇷 +98 Irán</option>
+                            <option value="+964">🇮🇶 +964 Irak</option>
+                            <option value="+353">🇮🇪 +353 Irlanda</option>
+                            <option value="+972">🇮🇱 +972 Israel</option>
+                            <option value="+39">🇮🇹 +39 Italia</option>
+                            <option value="+225">🇨🇮 +225 Costa de Marfil</option>
+                            <option value="+81">🇯🇵 +81 Japón</option>
+                            <option value="+962">🇯🇴 +962 Jordania</option>
+                            <option value="+7">🇰🇿 +7 Kazajistán</option>
+                            <option value="+254">🇰🇪 +254 Kenia</option>
+                            <option value="+686">🇰🇮 +686 Kiribati</option>
+                            <option value="+965">🇰🇼 +965 Kuwait</option>
+                            <option value="+996">🇰🇬 +996 Kirguistán</option>
+                            <option value="+856">🇱🇦 +856 Laos</option>
+                            <option value="+371">🇱🇻 +371 Letonia</option>
+                            <option value="+961">🇱🇧 +961 Líbano</option>
+                            <option value="+266">🇱🇸 +266 Lesoto</option>
+                            <option value="+231">🇱🇷 +231 Liberia</option>
+                            <option value="+218">🇱🇾 +218 Libia</option>
+                            <option value="+423">🇱🇮 +423 Liechtenstein</option>
+                            <option value="+370">🇱🇹 +370 Lituania</option>
+                            <option value="+352">🇱🇺 +352 Luxemburgo</option>
+                            <option value="+261">🇲🇬 +261 Madagascar</option>
+                            <option value="+265">🇲🇼 +265 Malaui</option>
+                            <option value="+60">🇲🇾 +60 Malasia</option>
+                            <option value="+960">🇲🇻 +960 Maldivas</option>
+                            <option value="+223">🇲🇱 +223 Malí</option>
+                            <option value="+356">🇲🇹 +356 Malta</option>
+                            <option value="+692">🇲🇭 +692 Islas Marshall</option>
+                            <option value="+222">🇲🇷 +222 Mauritania</option>
+                            <option value="+230">🇲🇺 +230 Mauricio</option>
+                            <option value="+52">🇲🇽 +52 México</option>
+                            <option value="+691">🇫🇲 +691 Micronesia</option>
+                            <option value="+373">🇲🇩 +373 Moldavia</option>
+                            <option value="+377">🇲🇨 +377 Mónaco</option>
+                            <option value="+976">🇲🇳 +976 Mongolia</option>
+                            <option value="+382">🇲🇪 +382 Montenegro</option>
+                            <option value="+212">🇲🇦 +212 Marruecos</option>
+                            <option value="+258">🇲🇿 +258 Mozambique</option>
+                            <option value="+95">🇲🇲 +95 Birmania</option>
+                            <option value="+264">🇳🇦 +264 Namibia</option>
+                            <option value="+674">🇳🇷 +674 Nauru</option>
+                            <option value="+977">🇳🇵 +977 Nepal</option>
+                            <option value="+31">🇳🇱 +31 Países Bajos</option>
+                            <option value="+64">🇳🇿 +64 Nueva Zelanda</option>
+                            <option value="+505">🇳🇮 +505 Nicaragua</option>
+                            <option value="+227">🇳🇪 +227 Níger</option>
+                            <option value="+234">🇳🇬 +234 Nigeria</option>
+                            <option value="+850">🇰🇵 +850 Corea del Norte</option>
+                            <option value="+47">🇳🇴 +47 Noruega</option>
+                            <option value="+968">🇴🇲 +968 Omán</option>
+                            <option value="+92">🇵🇰 +92 Pakistán</option>
+                            <option value="+680">🇵🇼 +680 Palaos</option>
+                            <option value="+507">🇵🇦 +507 Panamá</option>
+                            <option value="+675">🇵🇬 +675 Papúa Nueva Guinea</option>
+                            <option value="+595">🇵🇾 +595 Paraguay</option>
+                            <option value="+51">🇵🇪 +51 Perú</option>
+                            <option value="+63">🇵🇭 +63 Filipinas</option>
+                            <option value="+48">🇵🇱 +48 Polonia</option>
+                            <option value="+351">🇵🇹 +351 Portugal</option>
+                            <option value="+974">🇶🇦 +974 Catar</option>
+                            <option value="+40">🇷🇴 +40 Rumania</option>
+                            <option value="+7">🇷🇺 +7 Rusia</option>
+                            <option value="+250">🇷🇼 +250 Ruanda</option>
+                            <option value="+966">🇸🇦 +966 Arabia Saudí</option>
+                            <option value="+221">🇸🇳 +221 Senegal</option>
+                            <option value="+381">🇷🇸 +381 Serbia</option>
+                            <option value="+248">🇸🇨 +248 Seychelles</option>
+                            <option value="+232">🇸🇱 +232 Sierra Leona</option>
+                            <option value="+65">🇸🇬 +65 Singapur</option>
+                            <option value="+421">🇸🇰 +421 Eslovaquia</option>
+                            <option value="+386">🇸🇮 +386 Eslovenia</option>
+                            <option value="+677">🇸🇧 +677 Islas Salomón</option>
+                            <option value="+252">🇸🇴 +252 Somalia</option>
+                            <option value="+27">🇿🇦 +27 Sudáfrica</option>
+                            <option value="+82">🇰🇷 +82 Corea del Sur</option>
+                            <option value="+34">🇪🇸 +34 España</option>
+                            <option value="+94">🇱🇰 +94 Sri Lanka</option>
+                            <option value="+249">🇸🇩 +249 Sudán</option>
+                            <option value="+597">🇸🇷 +597 Surinam</option>
+                            <option value="+46">🇸🇪 +46 Suecia</option>
+                            <option value="+41">🇨🇭 +41 Suiza</option>
+                            <option value="+963">🇸🇾 +963 Siria</option>
+                            <option value="+886">🇹🇼 +886 Taiwán</option>
+                            <option value="+992">🇹🇯 +992 Tayikistán</option>
+                            <option value="+255">🇹🇿 +255 Tanzania</option>
+                            <option value="+66">🇹🇭 +66 Tailandia</option>
+                            <option value="+228">🇹🇬 +228 Togo</option>
+                            <option value="+676">🇹🇴 +676 Tonga</option>
+                            <option value="+216">🇹🇳 +216 Túnez</option>
+                            <option value="+90">🇹🇷 +90 Turquía</option>
+                            <option value="+993">🇹🇲 +993 Turkmenistán</option>
+                            <option value="+688">🇹🇻 +688 Tuvalu</option>
+                            <option value="+256">🇺🇬 +256 Uganda</option>
+                            <option value="+380">🇺🇦 +380 Ucrania</option>
+                            <option value="+971">🇦🇪 +971 Emiratos Árabes Unidos</option>
+                            <option value="+44">🇬🇧 +44 Reino Unido</option>
+                            <option value="+598">🇺🇾 +598 Uruguay</option>
+                            <option value="+998">🇺🇿 +998 Uzbekistán</option>
+                            <option value="+678">🇻🇺 +678 Vanuatu</option>
+                            <option value="+379">🇻🇦 +379 Ciudad del Vaticano</option>
+                            <option value="+58">🇻🇪 +58 Venezuela</option>
+                            <option value="+84">🇻🇳 +84 Vietnam</option>
+                            <option value="+967">🇾🇪 +967 Yemen</option>
+                            <option value="+260">🇿🇲 +260 Zambia</option>
+                            <option value="+263">🇿🇼 +263 Zimbabue</option>
+                        </select>
+                        <input 
+                            type="tel" 
+                            id="setup-phone" 
+                            placeholder="Opcional"
+                        >
+                    </div>
+                    <small>Otros podrán encontrarte por tu número</small>
+                </div>
+
+                <button id="complete-setup-btn" class="btn-primary" disabled>
+                    Continuar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla Principal -->
+    <div id="chat-screen" class="screen">
+        <div class="app-container">
+            <!-- Sidebar Vertical de Iconos (Estilo Instagram) -->
+            <div class="sidebar-icons">
+                <div class="icon-nav-item active" data-view="chats" title="Chats">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="icon-nav-item" data-view="search" title="Buscar">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="icon-nav-item" data-view="notes" title="Notas">
+                    <i class="fas fa-sticky-note"></i>
+                </div>
+                <div class="icon-nav-item" data-view="stories" title="Historias">
+                    <i class="fas fa-images"></i>
+                </div>
+                <div class="icon-nav-item" id="notifications-icon" title="Notificaciones">
+                    <i class="fas fa-heart"></i>
+                    <span class="notification-badge" id="notification-count">0</span>
+                </div>
+                <div class="icon-nav-item" id="sidebar-settings-btn" title="Configuración">
+                    <i class="fas fa-cog"></i>
+                </div>
+                <div class="icon-nav-item profile-icon" id="sidebar-profile-btn" title="Perfil">
+                    <div class="mini-avatar" id="sidebar-avatar">👤</div>
+                </div>
+            </div>
+
+            <!-- Sidebar Principal -->
+            <div class="sidebar-main">
+                <div class="sidebar-header-clean">
+                    <div class="header-title">
+                        <h2 id="current-user-display-name">Usuario</h2>
+                        <button class="btn-new-message" id="new-message-btn">
+                            <i class="fas fa-pen-square"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stories Horizontales (Estilo Instagram) -->
+                <div class="stories-container">
+                    <div class="stories-scroll">
+                        <div class="story-item my-story" id="add-story-btn">
+                            <div class="story-ring">
+                                <div class="story-avatar" id="story-my-avatar">👤</div>
+                                <div class="story-add-icon">+</div>
+                            </div>
+                            <span>Tu historia</span>
+                        </div>
+                        <!-- Las historias se cargarán dinámicamente aquí -->
+                    </div>
+                </div>
+
+                <!-- Tabs Estilo WhatsApp -->
+                <div class="chat-tabs">
+                    <button class="chat-tab active" data-filter="all">Todos</button>
+                    <button class="chat-tab" data-filter="unread">No leídos</button>
+                    <button class="chat-tab" data-filter="favorites">Favoritos</button>
+                </div>
+
+                <!-- Búsqueda -->
+                <div class="search-box-clean">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-users-main" placeholder="Buscar o iniciar un chat nuevo">
+                </div>
+
+                <!-- Lista de Chats -->
+                <div class="chats-list" id="chats-list">
+                    <!-- Los chats se cargarán dinámicamente -->
+                </div>
+
+                <!-- Vista de Notas -->
+                <div class="sidebar-view" id="notes-view">
+                    <div class="notes-header">
+                        <h3><i class="fas fa-sticky-note"></i> Tus Notas</h3>
+                        <button class="btn-icon-round" id="new-note-btn" title="Nueva nota">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="notes-list" id="notes-list">
+                        <!-- Las notas se cargarán dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Vista de Historias -->
+                <div class="sidebar-view" id="stories-view">
+                    <div class="notes-header">
+                        <h3><i class="fas fa-images"></i> Historias</h3>
+                        <button class="btn-icon-round" id="new-story-btn" title="Nueva historia">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    <div class="notes-list" id="stories-list">
+                        <!-- Las historias se cargarán dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Vista de Notificaciones -->
+                <div class="sidebar-view" id="notifications-view">
+                    <div class="notes-header">
+                        <h3><i class="fas fa-heart"></i> Notificaciones</h3>
+                        <button class="btn-icon-round" id="clear-notifications-btn" title="Limpiar">
+                            <i class="fas fa-check"></i>
+                        </button>
+                    </div>
+                    <div class="notifications-list" id="notifications-list">
+                        <!-- Las notificaciones se cargarán dinámicamente -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Área de Chat Principal -->
+            <div class="main-chat-area">
+                <!-- Estado Vacío (Estilo Instagram) -->
+                <div id="empty-state" class="empty-state-modern">
+                    <div class="empty-icon">
+                        <i class="fas fa-paper-plane"></i>
+                    </div>
+                    <h2>Tus mensajes</h2>
+                    <p>Envía fotos y mensajes privados a un amigo o a un grupo.</p>
+                    <button class="btn-send-message" id="send-message-btn">Enviar mensaje</button>
+                </div>
+
+                <!-- Chat Activo -->
+                <div id="active-chat" class="active-chat-container" style="display: none;">
+                    <!-- Header del Chat -->
+                    <div class="chat-header-modern">
+                        <div class="chat-user-section">
+                            <button class="btn-back-mobile">
+                                <i class="fas fa-arrow-left"></i>
+                            </button>
+                            <div class="chat-user-avatar" id="active-chat-avatar">👤</div>
+                            <div class="chat-user-details">
+                                <div class="chat-user-name-header" id="active-chat-name">Usuario</div>
+                                <div class="chat-user-status-header" id="active-chat-status">En línea</div>
+                            </div>
+                        </div>
+                        <div class="chat-header-actions">
+                            <button class="header-action-btn" title="Llamada de voz">
+                                <i class="fas fa-phone"></i>
+                            </button>
+                            <button class="header-action-btn" title="Videollamada">
+                                <i class="fas fa-video"></i>
+                            </button>
+                            <button class="header-action-btn" id="chat-info-btn" title="Información">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mensajes -->
+                    <div class="messages-area" id="messages-area-main">
+                        <!-- Los mensajes se cargarán aquí -->
+                    </div>
+
+                    <!-- Input de Mensaje -->
+                    <div class="message-input-modern">
+                        <form id="message-form-main">
+                            <button type="button" class="input-action-btn" id="emoji-btn" title="Emoji">
+                                <i class="fas fa-smile"></i>
+                            </button>
+                            <button type="button" class="input-action-btn" id="attach-btn-main" title="Adjuntar">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            
+                            <div class="attach-menu-modern" id="attach-menu-main">
+                                <button type="button" class="attach-item" id="attach-image-main">
+                                    <div class="attach-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                        <i class="fas fa-image"></i>
+                                    </div>
+                                    <span>Foto o video</span>
+                                </button>
+                                <button type="button" class="attach-item" id="attach-audio-main">
+                                    <div class="attach-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                        <i class="fas fa-microphone"></i>
+                                    </div>
+                                    <span>Audio</span>
+                                </button>
+                            </div>
+
+                            <input type="file" id="image-input-main" accept="image/*,video/*" style="display: none;">
+                            
+                            <div class="message-input-wrapper">
+                                <input 
+                                    type="text" 
+                                    id="message-input-main" 
+                                    placeholder="Escribe un mensaje..." 
+                                    autocomplete="off"
+                                >
+                            </div>
+                            
+                            <button type="submit" class="btn-send-modern" id="send-btn-main">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                            <button type="button" class="input-action-btn" id="voice-btn-main" title="Mensaje de voz">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                        </form>
+                        <div id="upload-preview-main" class="upload-preview-modern"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estilos adicionales para preview de imágenes -->
+        <style>
+        .image-preview {
+            position: relative;
+            display: inline-block;
+            margin: 0.5rem;
+        }
+        
+        .remove-preview {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent-red);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        
+        .upload-preview-modern {
+            padding: 0.5rem 0;
+        }
+        </style>
+
+    <!-- Modal para Nueva Nota -->
+    <div id="new-note-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-sticky-note"></i> Nueva Nota</h2>
+                <button class="close-modal" id="close-note-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Título</label>
+                    <input type="text" id="note-title" placeholder="Título de tu nota" maxlength="50">
+                </div>
+                <div class="form-group">
+                    <label>Contenido</label>
+                    <textarea id="note-content" placeholder="Escribe tu nota aquí..." rows="6" maxlength="500"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Color</label>
+                    <div class="color-picker">
+                        <div class="color-option active" data-color="#3B82F6" style="background: #3B82F6;"></div>
+                        <div class="color-option" data-color="#10B981" style="background: #10B981;"></div>
+                        <div class="color-option" data-color="#EF4444" style="background: #EF4444;"></div>
+                        <div class="color-option" data-color="#8B5CF6" style="background: #8B5CF6;"></div>
+                        <div class="color-option" data-color="#F59E0B" style="background: #F59E0B;"></div>
+                        <div class="color-option" data-color="#6B7280" style="background: #6B7280;"></div>
+                    </div>
+                </div>
+                <button id="save-note-btn" class="btn-primary">
+                    <i class="fas fa-save"></i> Guardar Nota
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Nueva Historia -->
+    <div id="new-story-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-images"></i> Nueva Historia</h2>
+                <button class="close-modal" id="close-story-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Imagen o Video</label>
+                    <div class="file-upload-area" id="story-upload-area">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Arrastra una imagen/video aquí o haz clic para seleccionar</p>
+                        <input type="file" id="story-file-input" accept="image/*,video/*" style="display: none;">
+                    </div>
+                    <div id="story-preview"></div>
+                </div>
+                <div class="form-group">
+                    <label>Texto (opcional)</label>
+                    <textarea id="story-text" placeholder="Agrega un texto a tu historia..." rows="3" maxlength="200"></textarea>
+                </div>
+                <button id="save-story-btn" class="btn-primary" disabled>
+                    <i class="fas fa-share"></i> Publicar Historia
+                </button>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Modal de Configuración -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content settings-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-cog"></i> Configuración</h2>
+                <button class="close-modal" id="close-settings"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="settings-sections">
+                <!-- Perfil -->
+                <div class="settings-section">
+                    <h3><i class="fas fa-user"></i> Mi Perfil</h3>
+                    <div class="profile-edit">
+                        <div class="profile-avatar-upload">
+                            <div class="profile-avatar-large" id="profile-avatar-large">👤</div>
+                            <button class="btn-upload-avatar" id="upload-avatar-btn">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                            <input type="file" id="avatar-input" accept="image/*" style="display: none;">
+                        </div>
+                        <div class="profile-info">
+                            <div class="form-group">
+                                <label>Nombre de usuario</label>
+                                <div class="username-input-wrapper">
+                                    <span class="username-prefix">@</span>
+                                    <input 
+                                        type="text" 
+                                        id="edit-username" 
+                                        placeholder="tunombre" 
+                                        maxlength="30"
+                                        pattern="[a-zA-Z0-9._]+"
+                                    >
+                                </div>
+                                <small>Solo letras, números, puntos y guiones bajos</small>
+                                <div id="edit-username-feedback" class="username-feedback"></div>
+                            </div>
+                            <div class="form-group">
+                                <label>Nombre para mostrar</label>
+                                <input type="text" id="edit-name" placeholder="Tu nombre">
+                            </div>
+                            <div class="form-group phone-group">
+                                <label>Número de teléfono (opcional)</label>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <select id="edit-country" class="country-select">
+                                        <option value="+93">🇦🇫 +93 Afganistán</option>
+                                        <option value="+355">🇦🇱 +355 Albania</option>
+                                        <option value="+213">🇩🇿 +213 Argelia</option>
+                                        <option value="+376">🇦🇩 +376 Andorra</option>
+                                        <option value="+244">🇦🇴 +244 Angola</option>
+                                        <option value="+1">🇺🇸 +1 Estados Unidos</option>
+                                        <option value="+54">🇦🇷 +54 Argentina</option>
+                                        <option value="+374">🇦🇲 +374 Armenia</option>
+                                        <option value="+61">🇦🇺 +61 Australia</option>
+                                        <option value="+43">🇦🇹 +43 Austria</option>
+                                        <option value="+994">🇦🇿 +994 Azerbaiyán</option>
+                                        <option value="+973">🇧🇭 +973 Baréin</option>
+                                        <option value="+880">🇧🇩 +880 Bangladés</option>
+                                        <option value="+375">🇧🇾 +375 Bielorrusia</option>
+                                        <option value="+32">🇧🇪 +32 Bélgica</option>
+                                        <option value="+501">🇧🇿 +501 Belice</option>
+                                        <option value="+229">🇧🇯 +229 Benín</option>
+                                        <option value="+975">🇧🇹 +975 Bután</option>
+                                        <option value="+591">🇧🇴 +591 Bolivia</option>
+                                        <option value="+387">🇧🇦 +387 Bosnia y Herzegovina</option>
+                                        <option value="+267">🇧🇼 +267 Botsuana</option>
+                                        <option value="+55">🇧🇷 +55 Brasil</option>
+                                        <option value="+673">🇧🇳 +673 Brunéi</option>
+                                        <option value="+359">🇧🇬 +359 Bulgaria</option>
+                                        <option value="+226">🇧🇫 +226 Burkina Faso</option>
+                                        <option value="+257">🇧🇮 +257 Burundi</option>
+                                        <option value="+855">🇰🇭 +855 Camboya</option>
+                                        <option value="+237">🇨🇲 +237 Camerún</option>
+                                        <option value="+1">🇨🇦 +1 Canadá</option>
+                                        <option value="+238">🇨🇻 +238 Cabo Verde</option>
+                                        <option value="+236">🇨🇫 +236 República Centroafricana</option>
+                                        <option value="+235">🇹🇩 +235 Chad</option>
+                                        <option value="+56">🇨🇱 +56 Chile</option>
+                                        <option value="+86">🇨🇳 +86 China</option>
+                                        <option value="+57">🇨🇴 +57 Colombia</option>
+                                        <option value="+269">🇰🇲 +269 Comoras</option>
+                                        <option value="+242">🇨🇬 +242 República del Congo</option>
+                                        <option value="+243">🇨🇩 +243 República Democrática del Congo</option>
+                                        <option value="+506">🇨🇷 +506 Costa Rica</option>
+                                        <option value="+385">🇭🇷 +385 Croacia</option>
+                                        <option value="+53">🇨🇺 +53 Cuba</option>
+                                        <option value="+357">🇨🇾 +357 Chipre</option>
+                                        <option value="+420">🇨🇿 +420 República Checa</option>
+                                        <option value="+45">🇩🇰 +45 Dinamarca</option>
+                                        <option value="+253">🇩🇯 +253 Yibuti</option>
+                                        <option value="+593">🇪🇨 +593 Ecuador</option>
+                                        <option value="+20">🇪🇬 +20 Egipto</option>
+                                        <option value="+503">🇸🇻 +503 El Salvador</option>
+                                        <option value="+240">🇬🇶 +240 Guinea Ecuatorial</option>
+                                        <option value="+291">🇪🇷 +291 Eritrea</option>
+                                        <option value="+372">🇪🇪 +372 Estonia</option>
+                                        <option value="+251">🇪🇹 +251 Etiopía</option>
+                                        <option value="+679">🇫🇯 +679 Fiyi</option>
+                                        <option value="+358">🇫🇮 +358 Finlandia</option>
+                                        <option value="+33">🇫🇷 +33 Francia</option>
+                                        <option value="+241">🇬🇦 +241 Gabón</option>
+                                        <option value="+220">🇬🇲 +220 Gambia</option>
+                                        <option value="+995">🇬🇪 +995 Georgia</option>
+                                        <option value="+49">🇩🇪 +49 Alemania</option>
+                                        <option value="+233">🇬🇭 +233 Ghana</option>
+                                        <option value="+30">🇬🇷 +30 Grecia</option>
+                                        <option value="+502">🇬🇹 +502 Guatemala</option>
+                                        <option value="+224">🇬🇳 +224 Guinea</option>
+                                        <option value="+245">🇬🇼 +245 Guinea-Bisáu</option>
+                                        <option value="+592">🇬🇾 +592 Guyana</option>
+                                        <option value="+509">🇭🇹 +509 Haití</option>
+                                        <option value="+504">🇭🇳 +504 Honduras</option>
+                                        <option value="+36">🇭🇺 +36 Hungría</option>
+                                        <option value="+354">🇮🇸 +354 Islandia</option>
+                                        <option value="+91">🇮🇳 +91 India</option>
+                                        <option value="+62">🇮🇩 +62 Indonesia</option>
+                                        <option value="+98">🇮🇷 +98 Irán</option>
+                                        <option value="+964">🇮🇶 +964 Irak</option>
+                                        <option value="+353">🇮🇪 +353 Irlanda</option>
+                                        <option value="+972">🇮🇱 +972 Israel</option>
+                                        <option value="+39">🇮🇹 +39 Italia</option>
+                                        <option value="+225">🇨🇮 +225 Costa de Marfil</option>
+                                        <option value="+81">🇯🇵 +81 Japón</option>
+                                        <option value="+962">🇯🇴 +962 Jordania</option>
+                                        <option value="+7">🇰🇿 +7 Kazajistán</option>
+                                        <option value="+254">🇰🇪 +254 Kenia</option>
+                                        <option value="+686">🇰🇮 +686 Kiribati</option>
+                                        <option value="+965">🇰🇼 +965 Kuwait</option>
+                                        <option value="+996">🇰🇬 +996 Kirguistán</option>
+                                        <option value="+856">🇱🇦 +856 Laos</option>
+                                        <option value="+371">🇱🇻 +371 Letonia</option>
+                                        <option value="+961">🇱🇧 +961 Líbano</option>
+                                        <option value="+266">🇱🇸 +266 Lesoto</option>
+                                        <option value="+231">🇱🇷 +231 Liberia</option>
+                                        <option value="+218">🇱🇾 +218 Libia</option>
+                                        <option value="+423">🇱🇮 +423 Liechtenstein</option>
+                                        <option value="+370">🇱🇹 +370 Lituania</option>
+                                        <option value="+352">🇱🇺 +352 Luxemburgo</option>
+                                        <option value="+261">🇲🇬 +261 Madagascar</option>
+                                        <option value="+265">🇲🇼 +265 Malaui</option>
+                                        <option value="+60">🇲🇾 +60 Malasia</option>
+                                        <option value="+960">🇲🇻 +960 Maldivas</option>
+                                        <option value="+223">🇲🇱 +223 Malí</option>
+                                        <option value="+356">🇲🇹 +356 Malta</option>
+                                        <option value="+692">🇲🇭 +692 Islas Marshall</option>
+                                        <option value="+222">🇲🇷 +222 Mauritania</option>
+                                        <option value="+230">🇲🇺 +230 Mauricio</option>
+                                        <option value="+52">🇲🇽 +52 México</option>
+                                        <option value="+691">🇫🇲 +691 Micronesia</option>
+                                        <option value="+373">🇲🇩 +373 Moldavia</option>
+                                        <option value="+377">🇲🇨 +377 Mónaco</option>
+                                        <option value="+976">🇲🇳 +976 Mongolia</option>
+                                        <option value="+382">🇲🇪 +382 Montenegro</option>
+                                        <option value="+212">🇲🇦 +212 Marruecos</option>
+                                        <option value="+258">🇲🇿 +258 Mozambique</option>
+                                        <option value="+95">🇲🇲 +95 Birmania</option>
+                                        <option value="+264">🇳🇦 +264 Namibia</option>
+                                        <option value="+674">🇳🇷 +674 Nauru</option>
+                                        <option value="+977">🇳🇵 +977 Nepal</option>
+                                        <option value="+31">🇳🇱 +31 Países Bajos</option>
+                                        <option value="+64">🇳🇿 +64 Nueva Zelanda</option>
+                                        <option value="+505">🇳🇮 +505 Nicaragua</option>
+                                        <option value="+227">🇳🇪 +227 Níger</option>
+                                        <option value="+234">🇳🇬 +234 Nigeria</option>
+                                        <option value="+850">🇰🇵 +850 Corea del Norte</option>
+                                        <option value="+47">🇳🇴 +47 Noruega</option>
+                                        <option value="+968">🇴🇲 +968 Omán</option>
+                                        <option value="+92">🇵🇰 +92 Pakistán</option>
+                                        <option value="+680">🇵🇼 +680 Palaos</option>
+                                        <option value="+507">🇵🇦 +507 Panamá</option>
+                                        <option value="+675">🇵🇬 +675 Papúa Nueva Guinea</option>
+                                        <option value="+595">🇵🇾 +595 Paraguay</option>
+                                        <option value="+51">🇵🇪 +51 Perú</option>
+                                        <option value="+63">🇵🇭 +63 Filipinas</option>
+                                        <option value="+48">🇵🇱 +48 Polonia</option>
+                                        <option value="+351">🇵🇹 +351 Portugal</option>
+                                        <option value="+974">🇶🇦 +974 Catar</option>
+                                        <option value="+40">🇷🇴 +40 Rumania</option>
+                                        <option value="+7">🇷🇺 +7 Rusia</option>
+                                        <option value="+250">🇷🇼 +250 Ruanda</option>
+                                        <option value="+966">🇸🇦 +966 Arabia Saudí</option>
+                                        <option value="+221">🇸🇳 +221 Senegal</option>
+                                        <option value="+381">🇷🇸 +381 Serbia</option>
+                                        <option value="+248">🇸🇨 +248 Seychelles</option>
+                                        <option value="+232">🇸🇱 +232 Sierra Leona</option>
+                                        <option value="+65">🇸🇬 +65 Singapur</option>
+                                        <option value="+421">🇸🇰 +421 Eslovaquia</option>
+                                        <option value="+386">🇸🇮 +386 Eslovenia</option>
+                                        <option value="+677">🇸🇧 +677 Islas Salomón</option>
+                                        <option value="+252">🇸🇴 +252 Somalia</option>
+                                        <option value="+27">🇿🇦 +27 Sudáfrica</option>
+                                        <option value="+82">🇰🇷 +82 Corea del Sur</option>
+                                        <option value="+34">🇪🇸 +34 España</option>
+                                        <option value="+94">🇱🇰 +94 Sri Lanka</option>
+                                        <option value="+249">🇸🇩 +249 Sudán</option>
+                                        <option value="+597">🇸🇷 +597 Surinam</option>
+                                        <option value="+46">🇸🇪 +46 Suecia</option>
+                                        <option value="+41">🇨🇭 +41 Suiza</option>
+                                        <option value="+963">🇸🇾 +963 Siria</option>
+                                        <option value="+886">🇹🇼 +886 Taiwán</option>
+                                        <option value="+992">🇹🇯 +992 Tayikistán</option>
+                                        <option value="+255">🇹🇿 +255 Tanzania</option>
+                                        <option value="+66">🇹🇭 +66 Tailandia</option>
+                                        <option value="+228">🇹🇬 +228 Togo</option>
+                                        <option value="+676">🇹🇴 +676 Tonga</option>
+                                        <option value="+216">🇹🇳 +216 Túnez</option>
+                                        <option value="+90">🇹🇷 +90 Turquía</option>
+                                        <option value="+993">🇹🇲 +993 Turkmenistán</option>
+                                        <option value="+688">🇹🇻 +688 Tuvalu</option>
+                                        <option value="+256">🇺🇬 +256 Uganda</option>
+                                        <option value="+380">🇺🇦 +380 Ucrania</option>
+                                        <option value="+971">🇦🇪 +971 Emiratos Árabes Unidos</option>
+                                        <option value="+44">🇬🇧 +44 Reino Unido</option>
+                                        <option value="+598">🇺🇾 +598 Uruguay</option>
+                                        <option value="+998">🇺🇿 +998 Uzbekistán</option>
+                                        <option value="+678">🇻🇺 +678 Vanuatu</option>
+                                        <option value="+379">🇻🇦 +379 Ciudad del Vaticano</option>
+                                        <option value="+58">🇻🇪 +58 Venezuela</option>
+                                        <option value="+84">🇻🇳 +84 Vietnam</option>
+                                        <option value="+967">🇾🇪 +967 Yemen</option>
+                                        <option value="+260">🇿🇲 +260 Zambia</option>
+                                        <option value="+263">🇿🇼 +263 Zimbabue</option>
+                                    </select>
+                                    <input type="tel" id="edit-phone" placeholder="Opcional" style="flex: 1;">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Bio</label>
+                                <input type="text" id="edit-status" placeholder="Cuéntanos sobre ti..." maxlength="150">
+                            </div>
+                            <button id="save-profile-btn" class="btn-primary">
+                                <i class="fas fa-save"></i> Guardar Cambios
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Apariencia -->
+                <div class="settings-section">
+                    <h3><i class="fas fa-palette"></i> Apariencia</h3>
+                    <div class="theme-selector">
+                        <label>Tema:</label>
+                        <div class="theme-options">
+                            <button class="theme-option active" data-theme="dark">
+                                <div class="theme-icon">🌙</div>
+                                Oscuro
+                            </button>
+                            <button class="theme-option" data-theme="light">
+                                <div class="theme-icon">☀️</div>
+                                Claro
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notificaciones -->
+                <div class="settings-section">
+                    <h3><i class="fas fa-bell"></i> Notificaciones</h3>
+                    <div class="settings-item">
+                        <div class="settings-item-info">
+                            <div class="settings-item-title">Notificaciones de mensajes</div>
+                            <div class="settings-item-desc">Recibir notificaciones de nuevos mensajes</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notifications-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-item-info">
+                            <div class="settings-item-title">Sonidos</div>
+                            <div class="settings-item-desc">Reproducir sonido al recibir mensajes</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="sounds-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Privacidad -->
+                <div class="settings-section">
+                    <h3><i class="fas fa-lock"></i> Privacidad y Seguridad</h3>
+                    <div class="settings-item">
+                        <div class="settings-item-info">
+                            <div class="settings-item-title">Estado en línea</div>
+                            <div class="settings-item-desc">Mostrar cuando estoy en línea</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="online-status-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-item-info">
+                            <div class="settings-item-title">Confirmación de lectura</div>
+                            <div class="settings-item-desc">Mostrar cuando leo los mensajes</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="read-receipts-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Información -->
+                <div class="settings-section">
+                    <h3><i class="fas fa-info-circle"></i> Información de Cuenta</h3>
+                    <div class="info-item">
+                        <strong>Nombre de usuario:</strong>
+                        <span id="info-username">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Correo electrónico:</strong>
+                        <span id="info-email">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Teléfono:</strong>
+                        <span id="info-phone">No proporcionado</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Miembro desde:</strong>
+                        <span id="info-created">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Crear Post -->
+    <div id="create-post-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-plus-square"></i> Crear Nuevo Post</h2>
+                <button class="close-modal" id="close-create-post"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="post-creator">
+                    <div class="image-upload-area" id="post-image-area">
+                        <input type="file" id="post-image-input" accept="image/*" style="display: none;">
+                        <button type="button" class="btn-upload-image" id="upload-post-image">
+                            <i class="fas fa-cloud-upload-alt fa-3x"></i>
+                            <p>Click para subir una imagen</p>
+                        </button>
+                        <div id="post-image-preview" class="post-image-preview"></div>
+                    </div>
+                    <textarea id="post-caption" placeholder="Escribe una descripción..." maxlength="500"></textarea>
+                    <div class="post-actions">
+                        <span id="caption-counter">0/500</span>
+                        <button id="publish-post-btn" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i> Publicar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Crear/Editar Nota -->
+    <div id="note-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-sticky-note"></i> <span id="note-modal-title">Nueva Nota</span></h2>
+                <button class="close-modal" id="close-note-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="note-title" class="note-title-input" placeholder="Título de la nota" maxlength="100">
+                <textarea id="note-content" class="note-content-textarea" placeholder="Escribe tu nota aquí..." rows="10"></textarea>
+                <div class="note-actions">
+                    <select id="note-color" class="note-color-select">
+                        <option value="#fef3c7">🟡 Amarillo</option>
+                        <option value="#fecaca">🔴 Rojo</option>
+                        <option value="#bfdbfe">🔵 Azul</option>
+                        <option value="#bbf7d0">🟢 Verde</option>
+                        <option value="#e9d5ff">🟣 Púrpura</option>
+                        <option value="#fed7aa">🟠 Naranja</option>
+                    </select>
+                    <button id="save-note-btn" class="btn-primary">
+                        <i class="fas fa-save"></i> Guardar Nota
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Grabar Audio -->
+    <div id="audio-modal" class="modal">
+        <div class="modal-content audio-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-microphone"></i> Grabar Audio</h2>
+                <button class="close-modal" id="close-audio-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="audio-recorder">
+                    <div class="recording-visualizer">
+                        <i class="fas fa-microphone fa-4x"></i>
+                        <div class="recording-timer" id="recording-timer">00:00</div>
+                    </div>
+                    <div class="recording-controls">
+                        <button id="start-recording-btn" class="btn-record">
+                            <i class="fas fa-circle"></i> Grabar
+                        </button>
+                        <button id="stop-recording-btn" class="btn-stop" style="display: none;">
+                            <i class="fas fa-stop"></i> Detener
+                        </button>
+                        <button id="send-audio-btn" class="btn-primary" style="display: none;">
+                            <i class="fas fa-paper-plane"></i> Enviar
+                        </button>
+                    </div>
+                    <audio id="audio-playback" controls style="display: none; width: 100%; margin-top: 1rem;"></audio>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
